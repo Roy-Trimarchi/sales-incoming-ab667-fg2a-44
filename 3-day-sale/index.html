@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>3 Day Sale Appointments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* Paste the Apps Script web app URL between the quotes */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyKPbKRPSMfTv_YaMgwU0aYYRBayFIn8DhLJDGeMLrvry_Ko20e6xNiAw62wHXesHcLqQ/exec";
+</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f3f1,#121212);--card:light-dark(#fff,#1d1d1d);--ink:light-dark(#161616,#f1f1f1);
+--mute:light-dark(#5c5c5c,#a9a9a9);--line:light-dark(#e1e1dd,#323232);--red:#d8232f;
+--redsoft:light-dark(#fbe4e5,#3b1618);--chip:light-dark(#161616,#f1f1f1);--chipink:light-dark(#fff,#161616)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+body>header{background:var(--red);color:#fff}
+body>header .band{padding-block:18px 22px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:700 15px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.02em}
+.brand span{opacity:.85;font-weight:500}
+h1{margin:14px 0 4px;font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;text-wrap:balance}
+.sub{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;font-size:17px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.18);font-size:14px;font-weight:600;white-space:nowrap;border:0;color:#fff}
+button.pill{min-height:36px;cursor:pointer;background:#fff;color:var(--red)}
+.dot{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.5}
+.dot.live{opacity:1;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.dot.live{animation:none}}
+.totals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:22px}
+.totals div{background:var(--card);padding:12px 14px}
+.totals b{display:block;font:800 clamp(26px,3.4vw,36px)/1 "Barlow Semi Condensed",sans-serif}
+.totals span{font-size:14px;color:var(--mute)}
+.totals .lead b{color:var(--red)}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.team{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.team h2{margin:0 0 10px;font-size:22px;display:flex;justify-content:space-between;align-items:baseline}
+.team h2 small{font-size:15px;color:var(--mute);font-weight:600}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.6em;align-items:center;gap:10px;padding:6px 0}
+.row .nm{font-weight:600;line-height:1.2}
+.row .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.bar{height:14px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:4px;transition:width .4s}
+.row .n{text-align:right;font:800 24px/1 "Barlow Semi Condensed",sans-serif}
+.row.zero .n,.row.zero .nm{color:var(--mute)}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:28px 0 14px}
+.controls h2{margin:0 auto 0 0;font-size:28px}
+select,input{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tabs{display:none;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:8px;font:700 17px "Barlow Semi Condensed",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.day>header{background:var(--chip);color:var(--chipink);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.day>header h3{margin:0;font-size:21px;line-height:1.1;flex:1}
+.day>header h3 small{display:block;font:500 14px Barlow,sans-serif;opacity:.75}
+.count{font:800 30px/1 "Barlow Semi Condensed",sans-serif}
+.add{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+ol{list-style:none;margin:0;padding:0}
+.ap{display:grid;grid-template-columns:5.8em minmax(0,1fr) auto;gap:12px;padding:12px 16px;border-top:1px solid var(--line);align-items:start}
+.ap:first-child{border-top:0}
+.ap.edit{cursor:pointer}.ap.edit:hover{background:var(--bg)}
+.tm{text-align:right;font-family:"Barlow Semi Condensed",sans-serif;white-space:nowrap;line-height:1}
+.tm b{font-size:26px;font-weight:800}.tm span{font-size:14px;font-weight:600;color:var(--mute);margin-left:2px}
+.rep{font-weight:700;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.tag{font:700 11px/1 Barlow,sans-serif;padding:4px 6px;border-radius:4px;border:1.5px solid var(--red);color:var(--red)}
+.tag.New{background:var(--chip);border-color:var(--chip);color:var(--chipink)}
+.ve{font-size:15px;color:var(--mute)}
+.st{font-size:13px;font-weight:700;padding:4px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.s-arrived .st{background:var(--chip);color:var(--chipink);border-color:var(--chip)}
+.s-sold .st{background:var(--red);color:#fff;border-color:var(--red)}
+.s-noshow{opacity:.55}.s-noshow .cu{text-decoration:line-through}
+.empty{padding:26px 16px;color:var(--mute);text-align:center}
+.note{margin:14px 0 0;font-size:14px;color:var(--mute)}
+#msg{display:none;margin:0 0 16px;padding:12px 16px;border-radius:10px;background:var(--redsoft);font-weight:600}
+#msg.on{display:block}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;padding:5vh 12px;z-index:9;overflow:auto}
+.ov.on{display:flex}
+form{background:var(--card);border-radius:14px;padding:22px;width:min(480px,100%);display:grid;gap:14px}
+form h2{margin:0;font-size:26px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg label{display:block;position:relative;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;margin:0}
+.seg label:has(input:checked){border-color:var(--red);background:var(--redsoft);color:var(--red)}
+.seg label:has(input:focus-visible){outline:3px solid var(--red)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.acts button{min-height:46px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.acts .save{background:var(--red);border-color:var(--red);color:#fff;flex:1}
+.acts .del{color:var(--red);border-color:var(--red);margin-right:auto}
+.ferr{color:var(--red);font-weight:600;min-height:1em;margin:0;font-size:14px}
+@media(max-width:900px){.totals{grid-template-columns:repeat(3,minmax(0,1fr))}.board{grid-template-columns:minmax(0,1fr)}
+.tabs{display:flex}.days{grid-template-columns:minmax(0,1fr)}.day{display:none}.day.active{display:block}}
+@media(max-width:600px){.controls h2{flex-basis:100%}.controls select{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="band"><div class="wrap">
+  <div class="brand">TONY WHITE GROUP <span>Illawarra Toyota</span></div>
+  <h1>3 Day Sale appointments</h1>
+  <div class="sub"><span>Friday 4 to Sunday 6 December 2026</span>
+    <span class="pill"><i class="dot" id="dot"></i><span id="conn">Connecting</span></span>
+    <button type="button" class="pill" id="mode">Manager login</button></div>
+</div></div></header>
+
+<main class="band"><div class="wrap">
+  <p id="msg" role="status"></p>
+  <div class="totals" id="totals"></div>
+  <div class="board" id="board"></div>
+  <div class="controls">
+    <h2>Appointments by day</h2>
+    <select id="filter" aria-label="Show appointments for"></select>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="days" id="days"></div>
+  <p class="note">Updates every 30 seconds. Sorted by appointment time.</p>
+</div></main>
+
+<div class="ov" id="ov"><form id="f" novalidate>
+  <h2 id="ftitle">New appointment</h2>
+  <div><div style="font-weight:600;font-size:15px;margin-bottom:4px">Day</div><div class="seg" id="fday"></div></div>
+  <label>Time<input type="time" id="ftime" step="900" required></label>
+  <label>Salesperson<select id="frep" required></select></label>
+  <label>Customer name<input id="fcust" maxlength="60" autocomplete="off" placeholder="First name and surname initial"></label>
+  <label>Vehicle<input id="fveh" maxlength="80" autocomplete="off" placeholder="Model, year or stock number"></label>
+  <label>Status<select id="fstat"></select></label>
+  <p class="ferr" id="ferr"></p>
+  <div class="acts"><button type="button" class="del" id="fdel">Delete</button><button type="button" id="fcancel">Cancel</button><button type="submit" class="save" id="fsave">Save</button></div>
+</form></div>
+
+<div class="ov" id="pov"><form id="pf" novalidate>
+  <h2 id="ptitle">Enter PIN</h2>
+  <p id="phelp" style="margin:0;color:var(--mute)">Ask your manager for the PIN.</p>
+  <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label>
+  <p class="ferr" id="perr"></p>
+  <div class="acts"><button type="button" id="pcancel">Cancel</button><button type="submit" class="save" id="psave">Open</button></div>
+</form></div>
+
+<script>
+{
+const REPS={New:["Rebin","Mick","Courtney","Alex","Dan E"],Used:["Adem","Ben","Molly","John","Jesse","Braden"]};
+const TEAM={};for(const t in REPS)for(const r of REPS[t])TEAM[r]=t;
+const DAYS=[{id:"fri",date:"2026-12-04",s:"Fri",l:"Friday",d:"4 December"},{id:"sat",date:"2026-12-05",s:"Sat",l:"Saturday",d:"5 December"},{id:"sun",date:"2026-12-06",s:"Sun",l:"Sunday",d:"6 December"}];
+const STATUS={booked:"Booked",arrived:"Arrived",sold:"Sold",noshow:"No show"};
+const POLL_MS=30000;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const ready=/^https:\/\/script\.google\.com\//.test(SCRIPT_URL);
+let appts=[],pin=store.get("tsale-pin")||"",canWrite=store.get("tsale-role")==="manager",editing=null,delArm=false,loaded=false,busy=false,gateMode="";
+let filter=store.get("tsale-filter")||"all";
+const now=new Date();const iso=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+let active=(DAYS.find(d=>d.date===iso)||DAYS[0]).id;
+
+function tparts(t){if(!/^\d{2}:\d{2}$/.test(t||""))return["--",""];let[h,m]=t.split(":").map(Number);const ap=h>=12?"pm":"am";h=h%12||12;return[h+":"+String(m).padStart(2,"0"),ap]}
+function msg(t){$("msg").textContent=t||"";$("msg").classList.toggle("on",!!t)}
+function clean(a){return{id:String(a.id||""),day:String(a.day||""),time:String(a.time||""),rep:String(a.rep||""),customer:String(a.customer||""),vehicle:String(a.vehicle||""),status:STATUS[a.status]?a.status:"booked"}}
+const shown=a=>a.status==="arrived"||a.status==="sold";
+function passes(a){if(filter==="all")return true;if(filter==="New"||filter==="Used")return TEAM[a.rep]===filter;return a.rep===filter}
+
+function renderTotals(){
+  const n=f=>appts.filter(f).length;
+  const cells=[["Appointments",appts.length,"lead"],...DAYS.map(d=>[d.l,n(a=>a.day===d.id),""]),["Shown",n(shown),""],["Sold",n(a=>a.status==="sold"),""]];
+  $("totals").innerHTML=cells.map(([l,v,c])=>`<div class="${c}"><b>${v}</b><span>${esc(l)}</span></div>`).join("");
+}
+function renderBoard(){
+  const cnt={};for(const r in TEAM)cnt[r]={n:0,s:0,x:0};
+  for(const a of appts){const c=cnt[a.rep];if(!c)continue;c.n++;if(shown(a))c.s++;if(a.status==="sold")c.x++}
+  const max=Math.max(1,...Object.values(cnt).map(c=>c.n));
+  $("board").innerHTML=Object.keys(REPS).map(t=>{
+    const reps=[...REPS[t]].sort((a,b)=>cnt[b].n-cnt[a].n||a.localeCompare(b));
+    const tot=reps.reduce((s,r)=>s+cnt[r].n,0);
+    return `<section class="team"><h2>${t} team <small>${tot} appointment${tot===1?"":"s"}</small></h2>`+reps.map(r=>{const c=cnt[r];
+      const sub=c.n?`${c.s} shown${c.x?`, ${c.x} sold`:""}`:"No bookings yet";
+      return `<div class="row${c.n?"":" zero"}"><div class="nm">${esc(r)}<small>${sub}</small></div><div class="bar"><i style="width:${(c.n/max*100).toFixed(1)}%"></i></div><div class="n">${c.n}</div></div>`}).join("")+`</section>`}).join("");
+}
+function renderDays(){
+  $("tabs").innerHTML=DAYS.map(d=>{const c=appts.filter(a=>a.day===d.id&&passes(a)).length;return `<button type="button" role="tab" data-day="${d.id}" aria-selected="${d.id===active}">${d.s} ${c}</button>`}).join("");
+  $("days").innerHTML=DAYS.map(d=>{
+    const list=appts.filter(a=>a.day===d.id&&passes(a)).sort((a,b)=>a.time.localeCompare(b.time)||a.rep.localeCompare(b.rep));
+    const items=list.map(a=>{const[t,ap]=tparts(a.time);const team=TEAM[a.rep]||"";
+      return `<li class="ap s-${a.status}${canWrite?" edit":""}"${canWrite?` data-id="${esc(a.id)}" tabindex="0" role="button" aria-label="Edit ${esc(t+ap)} ${esc(a.rep)}"`:""}>
+        <div class="tm"><b>${t}</b><span>${ap}</span></div>
+        <div><div class="rep">${team?`<span class="tag ${team}">${team}</span>`:""}${esc(a.rep||"Unassigned")}</div>
+        <div class="cu">${esc(a.customer||"Customer not entered")}</div>${a.vehicle?`<div class="ve">${esc(a.vehicle)}</div>`:""}</div>
+        <span class="st">${STATUS[a.status]}</span></li>`}).join("");
+    const empty=loaded?`No appointments${filter==="all"?"":" for this filter"} yet.`:"Loading appointments";
+    return `<section class="day${d.id===active?" active":""}"><header><h3>${d.l}<small>${d.d}</small></h3><span class="count">${list.length}</span>${canWrite?`<button type="button" class="add" data-add="${d.id}">+ Add</button>`:""}</header>
+      ${list.length?`<ol>${items}</ol>`:`<p class="empty">${empty}</p>`}</section>`}).join("");
+}
+function render(){renderTotals();renderBoard();renderDays();
+  $("mode").style.display=pin?"":"none";$("mode").textContent=canWrite?"Manager editing: switch off":"Manager login"}
+
+function setRole(p,role){
+  pin=p;canWrite=role==="manager";store.set("tsale-pin",p);store.set("tsale-role",role);
+}
+function setData(res){
+  if(res.role)canWrite=res.role==="manager";
+  appts=(Array.isArray(res.appts)?res.appts:[]).map(clean).filter(a=>DAYS.some(d=>d.id===a.day));
+  loaded=true;msg("");$("dot").classList.add("live");
+  $("conn").textContent="Live, updated "+new Date().toLocaleTimeString("en-AU",{hour:"numeric",minute:"2-digit"});
+  render();
+}
+async function post(body){
+  const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+  return r.json();
+}
+async function load(){
+  if(!ready||busy||!pin)return;
+  try{const j=await post({action:"list",pin});
+    if(j.ok){if(!busy)setData(j);return}
+    if(j.error==="pin"){signOut("The PIN has changed. Enter the new PIN.");return}
+    if(j.error==="locked"){msg(errText("locked"));return}
+    throw 0}
+  catch(e){$("dot").classList.remove("live");$("conn").textContent="Reconnecting";msg(loaded?"Can't reach the live list right now. What you see may be out of date. Retrying.":"Can't reach the live list yet. Check your connection. Retrying.")}
+}
+function errText(code){return{pin:"That PIN isn't right.",locked:"Too many wrong PINs. The page is locked for 15 minutes.",invalid:"Day, time and salesperson are needed.",view_only:"That's the view PIN. Use the manager PIN to edit.",busy:"The sheet is busy. Try again in a few seconds."}[code]||"Couldn't save just now. Check your connection and try again."}
+function gate(mode,note){
+  gateMode=mode;$("pin").value="";$("perr").textContent=note||"";
+  $("ptitle").textContent=mode==="manager"?"Manager login":"Enter PIN";
+  $("phelp").textContent=mode==="manager"?"Enter the manager PIN to add and edit appointments.":"Ask your manager for the PIN.";
+  $("psave").textContent=mode==="manager"?"Unlock editing":"Open";
+  $("pcancel").style.display=mode==="manager"?"":"none";
+  $("pov").classList.add("on");setTimeout(()=>$("pin").focus(),30);
+}
+function signOut(note){
+  pin="";canWrite=false;appts=[];loaded=false;store.del("tsale-pin");store.del("tsale-role");
+  $("dot").classList.remove("live");$("conn").textContent="Locked";render();gate("view",note);
+}
+
+$("filter").innerHTML=`<option value="all">All salespeople</option><option value="New">New team</option><option value="Used">Used team</option>`+
+  Object.keys(REPS).map(t=>`<optgroup label="${t}">${REPS[t].map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join("")}</optgroup>`).join("");
+if(![...$("filter").options].some(o=>o.value===filter))filter="all";
+$("filter").value=filter;
+$("filter").addEventListener("change",e=>{filter=e.target.value;store.set("tsale-filter",filter);renderDays()});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(!b)return;active=b.dataset.day;renderDays()});
+
+$("fday").innerHTML=DAYS.map(d=>`<label><input type="radio" name="fday" value="${d.id}">${d.s} ${d.d.split(" ")[0]}</label>`).join("");
+$("frep").innerHTML=`<option value="">Choose salesperson</option>`+Object.keys(REPS).map(t=>`<optgroup label="${t}">${REPS[t].map(r=>`<option>${esc(r)}</option>`).join("")}</optgroup>`).join("");
+$("fstat").innerHTML=Object.entries(STATUS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+
+function openForm(a,day){
+  editing=a||null;delArm=false;$("ferr").textContent="";
+  $("ftitle").textContent=a?"Edit appointment":"New appointment";
+  const dv=a?a.day:(day||active);
+  for(const r of document.querySelectorAll("[name=fday]"))r.checked=r.value===dv;
+  $("ftime").value=a?a.time:"";$("frep").value=a?a.rep:(TEAM[filter]?filter:"");
+  $("fcust").value=a?a.customer:"";$("fveh").value=a?a.vehicle:"";$("fstat").value=a?a.status:"booked";
+  $("fdel").style.display=a?"":"none";$("fdel").textContent="Delete";
+  $("ov").classList.add("on");setTimeout(()=>$("ftime").focus(),30);
+}
+function closeAll(){$("ov").classList.remove("on");if(pin)$("pov").classList.remove("on");editing=null}
+$("fcancel").addEventListener("click",closeAll);$("pcancel").addEventListener("click",closeAll);
+for(const o of [$("ov"),$("pov")])o.addEventListener("click",e=>{if(e.target===o)closeAll()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+$("days").addEventListener("click",e=>{
+  const add=e.target.closest("[data-add]");if(add&&canWrite)return openForm(null,add.dataset.add);
+  const li=e.target.closest(".ap[data-id]");if(li&&canWrite)openForm(appts.find(a=>a.id===li.dataset.id));
+});
+$("days").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".ap[data-id]")){e.preventDefault();e.target.click()}});
+
+$("mode").addEventListener("click",()=>{
+  if(canWrite){ // back to view only on this device
+    const v=store.get("tsale-viewpin");
+    if(v){setRole(v,"view");render();load()}else signOut();
+    return;
+  }
+  gate("manager");
+});
+$("pf").addEventListener("submit",async e=>{
+  e.preventDefault();const p=$("pin").value.trim();if(!p)return;
+  $("psave").disabled=true;$("perr").textContent="";
+  try{const j=await post({action:"check",pin:p});
+    if(!j.ok){$("perr").textContent=errText(j.error);return}
+    if(gateMode==="manager"&&j.role!=="manager"){$("perr").textContent=errText("view_only");return}
+    if(j.role==="view")store.set("tsale-viewpin",p);
+    setRole(p,j.role);$("pov").classList.remove("on");render();load()}
+  catch(err){$("perr").textContent="Couldn't check the PIN. Check your connection and try again."}
+  finally{$("psave").disabled=false}
+});
+
+async function write(body,btn,errEl){
+  busy=true;btn.disabled=true;errEl.textContent="";
+  try{const j=await post({...body,pin});
+    if(j.ok){closeAll();busy=false;setData(j);return}
+    if(j.error==="pin"){closeAll();signOut("The PIN has changed. Enter the new PIN.")}
+    else if(j.error==="view_only"){canWrite=false;store.set("tsale-role","view");closeAll();render();msg("The manager PIN has changed. Log in again to edit.")}
+    else errEl.textContent=errText(j.error)}
+  catch(err){errEl.textContent=errText()}
+  finally{busy=false;btn.disabled=false}
+}
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const day=(document.querySelector("[name=fday]:checked")||{}).value;
+  const appt={id:editing?editing.id:"",day,time:$("ftime").value,rep:$("frep").value,customer:$("fcust").value.trim(),vehicle:$("fveh").value.trim(),status:$("fstat").value};
+  if(!day||!appt.time||!appt.rep){$("ferr").textContent=errText("invalid");return}
+  write({action:"save",appt},$("fsave"),$("ferr"));
+});
+$("fdel").addEventListener("click",()=>{
+  if(!editing)return;
+  if(!delArm){delArm=true;$("fdel").textContent="Tap again to delete";return}
+  write({action:"delete",id:editing.id},$("fdel"),$("ferr"));
+});
+
+render();
+if(!ready){$("conn").textContent="Not connected";msg("This page isn't connected to its sheet yet. Paste the web app URL into SCRIPT_URL.")}
+else{
+  if(pin)load();else{$("conn").textContent="Locked";gate("view")}
+  setInterval(()=>{if(!document.hidden)load()},POLL_MS);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+}
+}
+</script>
+</body>
+</html>
