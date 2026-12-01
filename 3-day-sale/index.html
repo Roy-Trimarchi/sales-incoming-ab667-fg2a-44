@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>3 Day Sale Appointments</title>
+<title>Countdown to Christmas Sale</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -13,18 +13,32 @@
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyKPbKRPSMfTv_YaMgwU0aYYRBayFIn8DhLJDGeMLrvry_Ko20e6xNiAw62wHXesHcLqQ/exec";
 </script>
 <style>
+/* VOICE: festive sale weekend, still a working board
+   IDEA: the showroom decked out for Christmas, bookings written up on the board
+   PICTURE: a red banner hung with a bauble garland and light snow, day columns under pine-green headers
+   COLOUR and TYPE: TWG red #d8232f, pine green #0f5132, gold #e3b341 on snow white; Barlow Semi Condensed and Barlow
+   LAYOUT: banner with countdown, totals, team boards, three day columns (tabs on phones) */
 :root{color-scheme:light dark;
---bg:light-dark(#f3f3f1,#121212);--card:light-dark(#fff,#1d1d1d);--ink:light-dark(#161616,#f1f1f1);
---mute:light-dark(#5c5c5c,#a9a9a9);--line:light-dark(#e1e1dd,#323232);--red:#d8232f;
---redsoft:light-dark(#fbe4e5,#3b1618);--chip:light-dark(#161616,#f1f1f1);--chipink:light-dark(#fff,#161616)}
+--bg:light-dark(#f6f4ef,#0e1512);--card:light-dark(#fff,#18211d);--ink:light-dark(#18201c,#f1f3ef);
+--mute:light-dark(#596159,#a7b0a9);--line:light-dark(#e3e0d6,#2c3832);--red:#d8232f;
+--redsoft:light-dark(#fbe4e5,#3b1618);--green:light-dark(#0f5132,#1f7a4d);--gold:#e3b341;--goldink:#3a2a00;
+--chip:var(--green);--chipink:#fff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif}
 button,input,select{font:inherit;color:inherit}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-body>header{background:var(--red);color:#fff}
-body>header .band{padding-block:18px 22px}
+body>header{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 85% 0%,#ee3a45 0%,var(--red) 45%,#a3141e 100%)}
+body>header .band{position:relative;padding-block:58px 26px}
+body>header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--gold) 0 18px,#fff 18px 36px,var(--green) 36px 54px)}
+.garland{position:absolute;top:0;left:0;width:100%;height:64px;pointer-events:none}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.75;animation:fall var(--d) linear var(--w) infinite}
+@keyframes fall{to{transform:translate(var(--x),330px)}}
+@media(prefers-reduced-motion:reduce){.snow i{animation:none;top:var(--y)}}
+.eyebrow{display:inline-block;margin-top:6px;font:700 15px/1 "Barlow Semi Condensed",sans-serif;color:var(--gold)}
+.pill.gold{background:var(--gold);color:var(--goldink)}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:700 15px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.02em}
 .brand span{opacity:.85;font-weight:500}
 h1{margin:14px 0 4px;font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;text-wrap:balance}
@@ -49,7 +63,11 @@ button.pill{min-height:36px;cursor:pointer;background:#fff;color:var(--red)}
 .row .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
 .bar{height:14px;background:var(--bg);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--red);border-radius:4px;transition:width .4s}
+.row.top .bar i{background:linear-gradient(90deg,var(--red),#ee3a45)}
 .row .n{text-align:right;font:800 24px/1 "Barlow Semi Condensed",sans-serif}
+.star{width:14px;height:14px;fill:var(--gold);vertical-align:-1px;margin-left:5px}
+.team{border-top:4px solid var(--green)}
+.team:nth-child(2){border-top-color:var(--red)}
 .row.zero .n,.row.zero .nm{color:var(--mute)}
 .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:28px 0 14px}
 .controls h2{margin:0 auto 0 0;font-size:28px}
@@ -60,7 +78,7 @@ select,input{min-height:44px;padding:8px 12px;border:1px solid var(--line);borde
 .tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
 .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 .day{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.day>header{background:var(--chip);color:var(--chipink);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.day>header{background:var(--green);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--gold)}
 .day>header h3{margin:0;font-size:21px;line-height:1.1;flex:1}
 .day>header h3 small{display:block;font:500 14px Barlow,sans-serif;opacity:.75}
 .count{font:800 30px/1 "Barlow Semi Condensed",sans-serif}
@@ -77,7 +95,7 @@ ol{list-style:none;margin:0;padding:0}
 .ve{font-size:15px;color:var(--mute)}
 .st{font-size:13px;font-weight:700;padding:4px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
 .s-arrived .st{background:var(--chip);color:var(--chipink);border-color:var(--chip)}
-.s-sold .st{background:var(--red);color:#fff;border-color:var(--red)}
+.s-sold .st{background:var(--gold);color:var(--goldink);border-color:var(--gold)}
 .s-noshow{opacity:.55}.s-noshow .cu{text-decoration:line-through}
 .empty{padding:26px 16px;color:var(--mute);text-align:center}
 .note{margin:14px 0 0;font-size:14px;color:var(--mute)}
@@ -104,10 +122,15 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 </style>
 </head>
 <body>
-<header><div class="band"><div class="wrap">
+<header>
+  <svg class="garland" id="garland" viewBox="0 0 1200 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="band"><div class="wrap">
   <div class="brand">TONY WHITE GROUP <span>Illawarra Toyota</span></div>
-  <h1>3 Day Sale appointments</h1>
+  <span class="eyebrow">Appointments board</span>
+  <h1>Countdown to Christmas Sale</h1>
   <div class="sub"><span>Friday 4 to Sunday 6 December 2026</span>
+    <span class="pill gold" id="countdown"></span>
     <span class="pill"><i class="dot" id="dot"></i><span id="conn">Connecting</span></span>
     <button type="button" class="pill" id="mode">Manager login</button></div>
 </div></div></header>
@@ -152,6 +175,31 @@ const TEAM={};for(const t in REPS)for(const r of REPS[t])TEAM[r]=t;
 const DAYS=[{id:"fri",date:"2026-12-04",s:"Fri",l:"Friday",d:"4 December"},{id:"sat",date:"2026-12-05",s:"Sat",l:"Saturday",d:"5 December"},{id:"sun",date:"2026-12-06",s:"Sun",l:"Sunday",d:"6 December"}];
 const STATUS={booked:"Booked",arrived:"Arrived",sold:"Sold",noshow:"No show"};
 const POLL_MS=30000;
+const STAR=`<svg class="star" viewBox="0 0 24 24" role="img" aria-label="Leading"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg>`;
+
+/* festive header: garland of baubles, light snow, countdown to day one */
+{
+  const cols=["#e3b341","#ffffff","#0f5132","#e3b341","#1f7a4d"];
+  let g=`<path d="M0 4 Q50 36 100 4${Array.from({length:11},(_,i)=>` T${(i+2)*100} 4`).join("")}" fill="none" stroke="#0f5132" stroke-width="5" stroke-linecap="round"/>`;
+  g+=`<path d="M0 4 Q50 36 100 4${Array.from({length:11},(_,i)=>` T${(i+2)*100} 4`).join("")}" fill="none" stroke="#1f7a4d" stroke-width="2" stroke-dasharray="3 7"/>`;
+  for(let i=0;i<12;i++){const x=50+i*100,c=cols[i%cols.length],drop=i%2?14:6;
+    g+=`<line x1="${x}" y1="20" x2="${x}" y2="${20+drop}" stroke="#f3e2b0" stroke-width="1.5"/>`+
+       `<rect x="${x-4}" y="${18+drop}" width="8" height="5" rx="1" fill="#c9a23a"/>`+
+       `<circle cx="${x}" cy="${31+drop}" r="9" fill="${c}" stroke="rgba(0,0,0,.18)"/>`+
+       `<circle cx="${x-3}" cy="${28+drop}" r="2.6" fill="#fff" opacity=".7"/>`}
+  document.getElementById("garland").innerHTML=g;
+  const sn=document.getElementById("snow");let s="";
+  for(let i=0;i<34;i++){const sz=(2+Math.random()*4).toFixed(1);
+    s+=`<i style="left:${(Math.random()*100).toFixed(1)}%;--s:${sz}px;--d:${(7+Math.random()*9).toFixed(1)}s;--w:-${(Math.random()*16).toFixed(1)}s;--x:${(Math.random()*60-30).toFixed(0)}px;--y:${(Math.random()*90).toFixed(0)}%"></i>`}
+  sn.innerHTML=s;
+  const cd=document.getElementById("countdown");
+  const tick=()=>{
+    const n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+    const start=new Date(2026,11,4),diff=Math.round((start-today)/864e5);
+    cd.textContent=diff>1?`${diff} days to go`:diff===1?"Starts tomorrow":diff>=-2?`Day ${1-diff} of 3`:"Sale finished";
+  };
+  tick();setInterval(tick,60000);
+}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -179,9 +227,11 @@ function renderBoard(){
   $("board").innerHTML=Object.keys(REPS).map(t=>{
     const reps=[...REPS[t]].sort((a,b)=>cnt[b].n-cnt[a].n||a.localeCompare(b));
     const tot=reps.reduce((s,r)=>s+cnt[r].n,0);
+    const best=cnt[reps[0]].n;
     return `<section class="team"><h2>${t} team <small>${tot} appointment${tot===1?"":"s"}</small></h2>`+reps.map(r=>{const c=cnt[r];
       const sub=c.n?`${c.s} shown${c.x?`, ${c.x} sold`:""}`:"No bookings yet";
-      return `<div class="row${c.n?"":" zero"}"><div class="nm">${esc(r)}<small>${sub}</small></div><div class="bar"><i style="width:${(c.n/max*100).toFixed(1)}%"></i></div><div class="n">${c.n}</div></div>`}).join("")+`</section>`}).join("");
+      const top=c.n>0&&c.n===best;
+      return `<div class="row${c.n?"":" zero"}${top?" top":""}"><div class="nm">${esc(r)}${top?STAR:""}<small>${sub}</small></div><div class="bar"><i style="width:${(c.n/max*100).toFixed(1)}%"></i></div><div class="n">${c.n}</div></div>`}).join("")+`</section>`}).join("");
 }
 function renderDays(){
   $("tabs").innerHTML=DAYS.map(d=>{const c=appts.filter(a=>a.day===d.id&&passes(a)).length;return `<button type="button" role="tab" data-day="${d.id}" aria-selected="${d.id===active}">${d.s} ${c}</button>`}).join("");
